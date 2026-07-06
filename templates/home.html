@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+
+<html>
+    {%extends "base.html" %}
+    {%block content %}
+    <body>
+        <h1>Blog</h1>
+        {% for post in posts %}
+            <div class="post-entry">
+                <h2><a href="{{ post.get_absolute_url }}">{{ post.title }}</a></h2>
+                <p>Author: {{ post.author }}</p>
+                <p>{{ post.body }} </p>
+            </div>
+        {% endfor %}
+        {% endblock %}
+    </body>
+</html>
